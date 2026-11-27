@@ -156,5 +156,16 @@ vite.config.ts.timestamp-*
 .nx/workspace-data
 .nx/migrate-runs
 
-# db
-db/*.sqlite
+# Database SQLite (si ricrea all'avvio da seeds/seme.sql), ovunque si trovi
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Token JWT di prova
+token.txt
