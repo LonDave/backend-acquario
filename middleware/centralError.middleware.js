@@ -1,0 +1,22 @@
+// import
+const { HttpError } = require("../lib/http.error");
+
+// middleware generale per catturare gli errori
+const CentralError = async (err, req, res, next) => {
+    if (err instanceof HttpError) {                                             //-> errore previsto, lanciato da noi con HttpError
+        const corpo = { errore: err.message };                                  //-> corpo della risposta con il messaggio di errore
+
+        if (err.dettagli) corpo.dettagli = err.dettagli;                        //-> aggiunge i dettagli solo se ci sono (errori di validazione)
+        return res.status(err.status).json(corpo);                              //-> risponde con lo status dell'errore e il corpo in JSON
+    };
+
+    if (err.type === "entity.parse.failed") {                                   //-> JSON malformato nel body, errore generato da express.json()
+        return res.status(400).json({ errore: "JSON non valido" });             //-> 400 in JSON invece della pagina di errore di Express
+    };
+
+    console.log(err);                                                           //-> errore imprevisto: lo stampa solo nel terminale del server
+    res.status(500).json({ errore: "Errore interno al server" });               //-> 500 generico, senza stack trace nella risposta
+};
+
+// export
+module.exports = { CentralError };
