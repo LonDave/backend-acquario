@@ -1,29 +1,33 @@
 // import
-const express = require("express");
-const dotEnv = require("dotenv");
-const path = require("node:path");
-const { PopolaDatabase } = require("./lib/sql.conf");
-const { AppDataSource } = require("./config/typeorm.conf");
+const express = require("express");                                             //-> framework per il server e le rotte
+const dotEnv = require("dotenv");                                               //-> legge le variabili d'ambiente dal file .env
+const path = require("node:path");                                              //-> per costruire i percorsi dei file in modo sicuro
+const { PopolaDatabase } = require("./lib/sql.conf");                           //-> funzione che inserisce i dati di seme.sql se le tabelle sono vuote
+const { AppDataSource } = require("./config/typeorm.conf");                     //-> connessione al database SQLite con TypeORM
+const { CentralError } = require("./middleware/centralError.middleware");       //-> gestore centralizzato degli errori
 
 // config
-dotEnv.config({
-    path: path.join(__dirname, ".env")
+dotEnv.config({                                                                 //-> carica le variabili del .env in process.env
+    path: path.join(__dirname, ".env")                                          //-> percorso del .env nella cartella del progetto
 });
 
 // express
-const app = express();
-const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;
+const app = express();                                                          //-> crea l'applicazione express
+const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;                //-> porta dal .env, altrimenti 3000
 
 // inizializzazione del db e restanti, promise => then/catch
-AppDataSource.initialize()
-    .then(async () => {
-        await PopolaDatabase(AppDataSource);
+AppDataSource.initialize()                                                      //-> apre il database e crea le tabelle se non esistono
+    .then(async () => {                                                         //-> database pronto: configura e avvia il server
+        await PopolaDatabase(AppDataSource);                                    //-> carica i dati di esempio prima di accettare richieste
 
-        app.listen(PORT, () => {
-            console.log(`Server live on port: ${PORT}`);
+        app.use(express.json());                                                //-> legge il body JSON delle richieste in req.body
+
+        app.use(CentralError);                                                  //-> gestore degli errori: deve restare l'ultimo app.use, dopo le rotte
+        app.listen(PORT, () => {                                                //-> avvia il server solo quando il database è pronto
+            console.log(`Server live on port: ${PORT}`);                        //-> messaggio di avvio nel terminale
         });
     })
-    .catch(err => {
-        console.log(err);
-        process.exit(1);
+    .catch(err => {                                                             //-> se il database non parte, il server non si avvia
+        console.log(err);                                                       //-> stampa l'errore nel terminale
+        process.exit(1);                                                        //-> termina il processo con codice di errore
     })
