@@ -5,6 +5,7 @@ const path = require("node:path");                                              
 const { PopolaDatabase } = require("./lib/sql.conf");                           //-> funzione che inserisce i dati di seme.sql se le tabelle sono vuote
 const { AppDataSource } = require("./config/typeorm.conf");                     //-> connessione al database SQLite con TypeORM
 const { CentralError } = require("./middleware/centralError.middleware");       //-> gestore centralizzato degli errori
+const { routerVisite } = require("./routes/visite.route");                      //-> rotte delle visite
 
 // config
 dotEnv.config({                                                                 //-> carica le variabili del .env in process.env
@@ -22,6 +23,7 @@ AppDataSource.initialize()                                                      
 
         app.use(express.json());                                                //-> legge il body JSON delle richieste in req.body
 
+        app.use("/api/visite", routerVisite);                                   //-> monta le rotte delle visite sotto /api/visite
         app.use(CentralError);                                                  //-> gestore degli errori: deve restare l'ultimo app.use, dopo le rotte
         app.listen(PORT, () => {                                                //-> avvia il server solo quando il database è pronto
             console.log(`Server live on port: ${PORT}`);                        //-> messaggio di avvio nel terminale
