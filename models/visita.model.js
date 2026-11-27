@@ -1,39 +1,39 @@
 // import
-const { EntitySchema } = require("typeorm");
+const { EntitySchema } = require("typeorm");                                    //-> definisce le tabelle senza classi né decorator
 
 // schema per visita
-const VisitaSchema = new EntitySchema({
-    name: "Visita",
-    tableName: "visite",
-    columns: {
+const VisitaSchema = new EntitySchema({                                         //-> schema della tabella visite
+    name: "Visita",                                                             //-> nome dell'entità usato nel codice (es. manager.count)
+    tableName: "visite",                                                        //-> nome della tabella nel database
+    columns: {                                                                  //-> colonne della tabella
         id: {
-            type: Number,
-            primary: true,
-            generated: true
+            type: Number,                                                       //-> intero
+            primary: true,                                                      //-> chiave primaria
+            generated: true                                                     //-> id autoincrementale
         },
         titolo: {
-            type: String,
-            unique: true,
-            nullable: false
+            type: String,                                                       //-> testo
+            unique: true,                                                       //-> valore unico nella tabella
+            nullable: false                                                     //-> campo obbligatorio
         },
         guida: {
-            type: String,
-            nullable: false
+            type: String,                                                       //-> testo
+            nullable: false                                                     //-> campo obbligatorio
         },
         livello: {
-            type: String,
-            nullable: false
+            type: String,                                                       //-> testo
+            nullable: false                                                     //-> campo obbligatorio
         },
         posti: {
-            type: Number,
-            nullable: false
+            type: Number,                                                       //-> intero
+            nullable: false                                                     //-> campo obbligatorio
         }
     },
-    relations: {
-        prenotazioni: {
-            target: "Prenotazione",
-            type: "one-to-many",
-            inverseSide: "visite"
+    relations: {                                                                //-> collegamenti con le altre tabelle
+        prenotazioni: {                                                         //-> relazione con le prenotazioni
+            target: "Prenotazione",                                             //-> entità collegata
+            type: "one-to-many",                                                //-> una riga collegata a più prenotazioni
+            inverseSide: "visite"                                               //-> nome della relazione dall'altra parte (in Prenotazione)
         }
     }
 });
