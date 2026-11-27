@@ -7,16 +7,13 @@ const { AppDataSource } = require("./config/typeorm.conf");                     
 const { CentralError } = require("./middleware/centralError.middleware");       //-> gestore centralizzato degli errori
 const { routerVisite } = require("./routes/visite.route");                      //-> rotte delle visite
 
-// config
 dotEnv.config({                                                                 //-> carica le variabili del .env in process.env
     path: path.join(__dirname, ".env")                                          //-> percorso del .env nella cartella del progetto
 });
 
-// express
 const app = express();                                                          //-> crea l'applicazione express
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;                //-> porta dal .env, altrimenti 3000
 
-// inizializzazione del db e restanti, promise => then/catch
 AppDataSource.initialize()                                                      //-> apre il database e crea le tabelle se non esistono
     .then(async () => {                                                         //-> database pronto: configura e avvia il server
         await PopolaDatabase(AppDataSource);                                    //-> carica i dati di esempio prima di accettare richieste

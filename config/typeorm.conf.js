@@ -2,8 +2,6 @@
 const { DataSource } = require("typeorm");                                      //-> classe che gestisce la connessione al database
 const path = require("node:path");                                              //-> per costruire i percorsi dei file in modo sicuro
 
-
-// conf per typeorm
 const AppDataSource = new DataSource({                                          //-> unica connessione al db, usata in tutto il progetto
     type: "better-sqlite3",                                                     //-> driver SQLite usato da TypeORM
     database: path.join(__dirname, "..", "db", "acquario.sqlite"),              //-> file del database (escluso dal .gitignore, si ricrea all'avvio)

@@ -1,7 +1,6 @@
 // import
 const { EntitySchema } = require("typeorm");                                    //-> definisce le tabelle senza classi né decorator
 
-// schema per la prenotazione
 const PrenotazioneSchema = new EntitySchema({                                   //-> schema della tabella prenotazioni
     name: "Prenotazione",                                                       //-> nome dell'entità usato nel codice (es. manager.count)
     tableName: "prenotazioni",                                                  //-> nome della tabella nel database
