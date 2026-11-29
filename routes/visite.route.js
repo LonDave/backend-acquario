@@ -1,5 +1,11 @@
 // import
 const { Router } = require("express");                                          //-> router di express per raggruppare le rotte
+const {
+    allVisite,
+    findById,
+    createVisita,
+    delVisitaById
+} = require("../controllers/visite.controller");
 
 const router = new Router();                                                    //-> montato su /api/visite in server.js
 
