@@ -1,5 +1,6 @@
 // import
 const express = require("express");                                             //-> framework per il server e le rotte
+const cors = require("cors");
 const dotEnv = require("dotenv");                                               //-> legge le variabili d'ambiente dal file .env
 const path = require("node:path");                                              //-> per costruire i percorsi dei file in modo sicuro
 const { PopolaDatabase } = require("./lib/sql.conf");                           //-> funzione che inserisce i dati di seme.sql se le tabelle sono vuote
@@ -15,14 +16,24 @@ dotEnv.config({                                                                 
 const app = express();                                                          //-> crea l'applicazione express
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3000;                //-> porta dal .env, altrimenti 3000
 
+app.disable("x-powered-by");
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+
 AppDataSource.initialize()                                                      //-> apre il database e crea le tabelle se non esistono
     .then(async () => {                                                         //-> database pronto: configura e avvia il server
         await PopolaDatabase(AppDataSource);                                    //-> carica i dati di esempio prima di accettare richieste
 
+        app.use(cors({ origin: ["http://localhost:5173"] }));
+        app.use(express.static(path.join(__dirname, "public")));
         app.use(express.json());                                                //-> legge il body JSON delle richieste in req.body
 
         app.use("/api/visite", routerVisite);                                   //-> monta le rotte delle visite sotto /api/visite
         app.use("/api/prenotazioni", routerPrenotazioni);
+
+        app.use("/api", (req, res) =>
+            res.status(404).json({ errore: "Risorsa non trovata" })
+        );
 
         app.use(CentralError);                                                  //-> gestore degli errori: deve restare l'ultimo app.use, dopo le rotte
 
