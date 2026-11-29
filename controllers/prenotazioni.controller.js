@@ -14,8 +14,11 @@ const createPrenotazione = async (req, res) => {                                
         throw erroreValidazione(risultato.error);                               //-> 400 { errore: "Dati non validi", dettagli: [...] }
     };
 
-    const data = await cPrenotazione({ utente_id: req.user.sub, visita_id: risultato.data.visita_id }); //-> l'utente arriva dal token (req.user.sub), mai dal body
-    res.status(201).json(data);                                                 //-> 201 con la prenotazione creata { id, utente_id, visita_id }
+    const data = await cPrenotazione({                                          //-> salva la prenotazione (400 visita inesistente, 409 duplicata o posti esauriti)
+        utente_id: req.user.sub,                                                //-> l'utente arriva dal token (req.user.sub), mai dal body
+        visita_id: risultato.data.visita_id                                     //-> la visita arriva dal body validato
+    });
+    res.location("/api/prenotazioni/" + data.id).status(201).json(data);        //-> header Location con l'URL della nuova risorsa + 201 con la prenotazione creata { id, utente_id, visita_id }
 };
 
 // export 

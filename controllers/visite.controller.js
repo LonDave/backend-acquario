@@ -50,7 +50,7 @@ const createVisita = async (req, res) => {                                      
     };
 
     const data = await cVisita(risultato.data);                                 //-> salva la visita (409 dal servizio se il titolo esiste già)
-    res.status(201).json(data);                                                 //-> 201 con la visita creata
+    res.location("/api/visite/" + data.id).status(201).json(data);              //-> header Location con l'URL della nuova risorsa + 201 con la visita creata
 };
 
 const delVisitaById = async (req, res) => {                                     //-> DELETE /api/visite/:id (solo staff)
