@@ -70,5 +70,6 @@ module.exports = {                                                              
     allVisite,
     findById,
     createVisita,
-    delVisitaById
+    delVisitaById,
+    VisiteSchemaOptional
 }

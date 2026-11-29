@@ -8,6 +8,7 @@ const { AppDataSource } = require("./config/typeorm.conf");                     
 const { CentralError } = require("./middleware/centralError.middleware");       //-> gestore centralizzato degli errori
 const { routerVisite } = require("./routes/visite.route");                      //-> rotte delle visite
 const { routerPrenotazioni } = require("./routes/prenotazioni.route");          //-> rotte delle prenotazioni
+const { routerPub } = require("./routes/public.route");
 
 dotEnv.config({                                                                 //-> carica le variabili del .env in process.env
     path: path.join(__dirname, ".env")                                          //-> percorso del .env nella cartella del progetto
@@ -28,6 +29,8 @@ AppDataSource.initialize()                                                      
         app.use(express.static(path.join(__dirname, "public")));                //-> serve i file statici di public/ (es. /stile.css)
         app.use(express.json());                                                //-> legge il body JSON delle richieste in req.body
 
+        app.use("/", routerPub);
+        
         app.use("/api/visite", routerVisite);                                   //-> monta le rotte delle visite sotto /api/visite
         app.use("/api/prenotazioni", routerPrenotazioni);                       //-> monta le rotte delle prenotazioni sotto /api/prenotazioni
 
