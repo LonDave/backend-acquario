@@ -71,5 +71,5 @@ module.exports = {                                                              
     findById,
     createVisita,
     delVisitaById,
-    VisiteSchemaOptional
+    VisiteSchemaOptional                                                        //-> usato anche da public.controller per validare la query
 }
