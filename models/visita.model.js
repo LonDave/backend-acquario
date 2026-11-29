@@ -5,25 +5,25 @@ const VisitaSchema = new EntitySchema({                                         
     name: "Visita",                                                             //-> nome dell'entità usato nel codice (es. manager.count)
     tableName: "visite",                                                        //-> nome della tabella nel database
     columns: {                                                                  //-> colonne della tabella
-        id: {
+        id: {                                                                   //-> colonna id
             type: Number,                                                       //-> intero
             primary: true,                                                      //-> chiave primaria
             generated: true                                                     //-> id autoincrementale
         },
-        titolo: {
+        titolo: {                                                               //-> colonna titolo
             type: String,                                                       //-> testo
             unique: true,                                                       //-> valore unico nella tabella
             nullable: false                                                     //-> campo obbligatorio
         },
-        guida: {
+        guida: {                                                                //-> colonna guida
             type: String,                                                       //-> testo
             nullable: false                                                     //-> campo obbligatorio
         },
-        livello: {
+        livello: {                                                              //-> colonna livello
             type: String,                                                       //-> testo
             nullable: false                                                     //-> campo obbligatorio
         },
-        posti: {
+        posti: {                                                                //-> colonna posti
             type: Number,                                                       //-> intero
             nullable: false                                                     //-> campo obbligatorio
         }
@@ -38,4 +38,4 @@ const VisitaSchema = new EntitySchema({                                         
 });
 
 // export
-module.exports = { VisitaSchema }
+module.exports = { VisitaSchema }                                               //-> esporta lo schema (caricato da TypeORM tramite entities)

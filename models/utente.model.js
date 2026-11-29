@@ -5,22 +5,22 @@ const UtenteSchema = new EntitySchema({                                         
     name: "Utente",                                                             //-> nome dell'entità usato nel codice (es. manager.count)
     tableName: "utenti",                                                        //-> nome della tabella nel database
     columns: {                                                                  //-> colonne della tabella
-        id: {
+        id: {                                                                   //-> colonna id
             type: Number,                                                       //-> intero
             primary: true,                                                      //-> chiave primaria
             generated: true                                                     //-> id autoincrementale
         },
-        nome: {
+        nome: {                                                                 //-> colonna nome
             type: String,                                                       //-> testo
             nullable: false                                                     //-> campo obbligatorio
 
         },
-        email: {
+        email: {                                                                //-> colonna email
             type: String,                                                       //-> testo
             nullable: false,                                                    //-> campo obbligatorio
             unique: true                                                        //-> valore unico nella tabella
         },
-        ruolo: {
+        ruolo: {                                                                //-> colonna ruolo
             type: String,                                                       //-> testo
             nullable: false                                                     //-> campo obbligatorio
         }
@@ -35,4 +35,4 @@ const UtenteSchema = new EntitySchema({                                         
 });
 
 // export
-module.exports = { UtenteSchema }
+module.exports = { UtenteSchema }                                               //-> esporta lo schema (caricato da TypeORM tramite entities)

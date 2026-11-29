@@ -1,8 +1,6 @@
-# Verifica di recupero — Acquario Nereo
+# Acquario Nereo
 
-**Tempo: 2 ore.** Si consegna uno zip su Classroom.
-
-L'Acquario Nereo vuole un piccolo backend: un' **API REST** per le visite guidate e le prenotazioni, protetta con i **token JWT**, e una **pagina web** pubblica con l'elenco delle visite. Il vostro progetto verrà provato con dei **test automatici**: rispettate **alla lettera** percorsi, nomi dei campi, status code e testi indicati qui sotto.
+L'Acquario Nereo vuole un piccolo backend: un' **API REST** per le visite guidate e le prenotazioni, protetta con i **token JWT**, e una **pagina web** pubblica con l'elenco delle visite. 
 
 ## 1. Requisiti tecnici
 
@@ -100,16 +98,6 @@ Gli utenti sono solo quelli di `seme.sql`: non ci sono registrazione e login. Ch
 
 - `GET /` : titolo "Le visite guidate" e una tabella con **tutte** le visite ordinate per titolo: titolo, guida, livello e posti liberi, oppure il testo `completo` quando non ce ne sono.
 - Un foglio di stile `public/stile.css`, servito all'indirizzo `/stile.css` e collegato nella pagina.
-
-## 6. Consegna
-
-Uno zip della cartella del progetto chiamato `cognome-nome.zip`, **senza** `node_modules` e senza il file del database.
-
-Dentro: `package.json` (con le dipendenze e lo script `start`), `.env.example` e tutto il codice.
-
-- Prima di consegnare, provate: estraete lo zip in una cartella nuova, `npm install`, `npm start`.
-
-**Consiglio:** procedete in quest'ordine. Prima il server che parte con il database, poi le visite in lettura, poi il middleware del token e le visite in scrittura, poi le prenotazioni e infine la pagina. Provate ogni rotta mentre la scrivete (Bruno, REST Client o curl): un server che non parte non si può provare.
 
 ---
 

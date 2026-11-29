@@ -1,7 +1,7 @@
 // import
 const { HttpError } = require("../lib/http.error");                             //-> classe per riconoscere gli errori previsti
 
-const CentralError = (err, req, res, next) => {                           //-> 4 parametri: express lo riconosce come gestore degli errori
+const CentralError = (err, req, res, next) => {                                 //-> 4 parametri: express lo riconosce come gestore degli errori
     if (err instanceof HttpError) {                                             //-> errore previsto, lanciato da noi con HttpError
         const corpo = { errore: err.message };                                  //-> corpo della risposta con il messaggio di errore
 
@@ -18,4 +18,4 @@ const CentralError = (err, req, res, next) => {                           //-> 4
 };
 
 // export
-module.exports = { CentralError };
+module.exports = { CentralError };                                              //-> esporta il gestore per server.js

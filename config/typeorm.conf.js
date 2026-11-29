@@ -13,4 +13,4 @@ const AppDataSource = new DataSource({                                          
 });
 
 // export
-module.exports = { AppDataSource }
+module.exports = { AppDataSource }                                              //-> esporta la connessione per server.js e i servizi

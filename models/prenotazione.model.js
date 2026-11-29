@@ -5,7 +5,7 @@ const PrenotazioneSchema = new EntitySchema({                                   
     name: "Prenotazione",                                                       //-> nome dell'entità usato nel codice (es. manager.count)
     tableName: "prenotazioni",                                                  //-> nome della tabella nel database
     columns: {                                                                  //-> colonne della tabella
-        id: {
+        id: {                                                                   //-> colonna id
             type: Number,                                                       //-> intero
             primary: true,                                                      //-> chiave primaria
             generated: true                                                     //-> id autoincrementale
@@ -36,4 +36,4 @@ const PrenotazioneSchema = new EntitySchema({                                   
 });
 
 // export 
-module.exports = { PrenotazioneSchema }
+module.exports = { PrenotazioneSchema }                                         //-> esporta lo schema (caricato da TypeORM tramite entities)
