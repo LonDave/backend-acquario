@@ -1,7 +1,7 @@
 // import
 const { z } = require("zod");                                                   //-> libreria per validare i dati in ingresso
 const { IDSchema } = require("../lib/findOneById");                             //-> schema per validare l'id nei parametri della rotta
-const { HttpError } = require("../lib/http.error");                             //-> errore con status HTTP, gestito dal middleware centrale
+const { erroreValidazione } = require("../lib/http.error");                     //-> errore con status HTTP, gestito dal middleware centrale
 const {
     fVisite,                                                                    //-> elenco delle visite, ordinate per titolo
     fVisitaById,                                                                //-> una visita per id, con posti_liberi
@@ -24,7 +24,7 @@ const allVisite = async (req, res) => {                                         
     const risultato = z.safeParse(VisiteSchemaOptional, req.query);             //-> valida i parametri della query string
 
     if (!risultato.success) {                                                   //-> query non valida (es. livello inesistente)
-        throw new HttpError(400, "Visita non valida")                           //-> 400 gestito dal middleware centrale
+        throw erroreValidazione(risultato.error);                               //-> 400 { errore: "Dati non validi", dettagli: [...] }
     };
 
     const data = await fVisite(risultato.data);                                 //-> visite filtrate, ordinate per titolo, con posti_liberi
@@ -35,7 +35,7 @@ const findById = async (req, res) => {                                          
     const risultato = z.safeParse(IDSchema, req.params);                        //-> valida l'id della URL
 
     if (!risultato.success) {                                                   //-> id non valido (es. "abc")
-        throw new HttpError(400, "ID non valido");                              //-> 400 gestito dal middleware centrale
+        throw erroreValidazione(risultato.error);                               //-> 400 { errore: "Dati non validi", dettagli: [...] }
     };
 
     const data = await fVisitaById(risultato.data.id);                          //-> visita con posti_liberi (404 dal servizio se non esiste)
@@ -46,7 +46,7 @@ const createVisita = async (req, res) => {                                      
     const risultato = z.safeParse(VisiteSchema, req.body);                      //-> valida il body con lo schema completo
 
     if (!risultato.success) {                                                   //-> body non valido
-        throw new HttpError(400, "Body errato");                                //-> 400 gestito dal middleware centrale
+        throw erroreValidazione(risultato.error);                               //-> 400 { errore: "Dati non validi", dettagli: [...] }
     };
 
     const data = await cVisita(risultato.data);                                 //-> salva la visita (409 dal servizio se il titolo esiste già)
@@ -57,7 +57,7 @@ const delVisitaById = async (req, res) => {                                     
     const risultato = z.safeParse(IDSchema, req.params);                        //-> valida l'id della URL
 
     if (!risultato.success) {                                                   //-> id non valido
-        throw new HttpError(400, "ID non valido");                              //-> 400 gestito dal middleware centrale
+        throw erroreValidazione(risultato.error);                               //-> 400 { errore: "Dati non validi", dettagli: [...] }
     };
 
     await dVisitaById(risultato.data.id);                                       //-> elimina la visita (404 dal servizio se non esiste)
